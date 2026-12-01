@@ -55,7 +55,7 @@ Rather than running everything on a single machine or exposing services directly
 * **Safe changes:** Uses snapshots, container templates, and pre-push security checks across the router perimeter, Pi-hole listener, Tailscale routes, and Docker exposure before rolling out changes.
 ![Proxmox LXC Containers](assets/proxmox-lxc-overview.png)
 
-![Homelab Architecture](assets/homelab-architecture.png)
+![Homelab Architecture](assets/homelab-architecture.jpg)
 
 
 
