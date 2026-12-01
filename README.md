@@ -26,6 +26,8 @@ A self-hosted homelab running on **Proxmox VE** using isolated Linux containers 
 |                                               Mount Point         |
 +-------------------------------------------------------------------+
 
+```
+
 ## How I Use My Homelab
 
 Rather than running everything on a single machine or exposing services directly to the public internet, I split responsibilities across isolated Linux containers (LXCs) on **Proxmox VE** and connect them into cohesive workflows:
@@ -37,7 +39,7 @@ Rather than running everything on a single machine or exposing services directly
 
 ### 2. Zero-Port-Forwarding Remote Access (Tailscale LXC)
 * **What it does:** Runs in its own LXC with `/dev/net/tun` passthrough and IP forwarding enabled to act as a **Subnet Router** over an encrypted WireGuard-based mesh network (`tailnet`).
-* **Why it matters:** Lets me reach internal Proxmox services, dashboards, and media apps remotely from phones or laptops without opening inbound ports on my home router—and allows mobile DNS/ad-blocking when away from home[cite: 1, 9, 10].
+* **Why it matters:** Lets me reach internal Proxmox services, dashboards, and media apps remotely from phones or laptops without opening inbound ports on my home router—and allows mobile DNS/ad-blocking when away from home.
 
 ### 3. Automated Media & Streaming Pipeline (Docker LXC)
 * **What it does:** Hosts a multi-container **Docker Compose** stack—**Seerr**, **Prowlarr**, **Sonarr**, **Radarr**, **qBittorrent**, and **Jellyfin**—inside a dedicated Docker LXC with the Docker TCP socket kept disabled.
@@ -46,7 +48,7 @@ Rather than running everything on a single machine or exposing services directly
   2. **Index & Search:** **Radarr** and **Sonarr** query **Prowlarr** to find matching releases.
   3. **Download & Hardlink:** **qBittorrent** downloads to a unified `/mnt/storage` (`/data`) volume mount so files can be organized/hardlinked cleanly without duplicating storage.
   4. **Stream:** **Jellyfin** indexes the library for local or Tailscale-connected streaming.
-![Media Library](assets/jellyfin-dashboard.png)(assets/jellyfin-browsing.png)
+![Media Library](assets/jellyfin-dashboard.png)![Media Library](assets/jellyfin-browsing.png)
 
 ### 4. Storage Layout & Safe Experimentation (Proxmox VE)
 * **Storage separation:** Separates Proxmox host OS/system space from thin-provisioned container storage (`local-lvm`) and templates/ISOs/backups (`local`).
